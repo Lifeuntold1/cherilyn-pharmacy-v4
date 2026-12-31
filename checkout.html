@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Checkout Preview | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+  <main id="main">
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="cart.html">Cart</a><span>/</span><span>Checkout preview</span></nav><h1>Preview checkout</h1><p class="muted">Demo flow only. No real payment or live order is created.</p></div></section>
+    <section class="section"><div class="container" style="max-width:760px;">
+      <div class="step-pills" id="co-pills">
+        <span class="step-pill is-active">1. Details</span>
+        <span class="step-pill">2. Delivery / Pickup</span>
+        <span class="step-pill">3. Payment (Mock)</span>
+        <span class="step-pill">4. Review</span>
+        <span class="step-pill">5. Done</span>
+      </div>
+      <div class="card-box" id="co-box">
+        <div data-co="1" class="form-stack">
+          <h2>Your details</h2>
+          <div class="field"><label for="co-name">Full name</label><input id="co-name" type="text" placeholder="Example: Ada Okoro"></div>
+          <div class="field"><label for="co-email">Email for confirmation</label><input id="co-email" type="email" placeholder="you@example.com"></div>
+          <button class="btn btn--primary" type="button" data-co-next="2">Continue to delivery</button>
+        </div>
+        <div data-co="2" class="form-stack" hidden>
+          <h2>Delivery or pickup</h2>
+          <label class="card-box" style="padding:14px;display:flex;gap:10px;cursor:pointer;"><input type="radio" name="coShip" value="Pickup on Circular Road, Woji" checked> <span><strong>Pickup in store</strong><div class="small muted">31 Circular Road, off Alcon Road, Woji</div></span></label>
+          <label class="card-box" style="padding:14px;display:flex;gap:10px;cursor:pointer;"><input type="radio" name="coShip" value="Home delivery (area & fee to confirm)"> <span><strong>Home delivery (to confirm)</strong><div class="small muted">Delivery fee confirmed by pharmacist before payment.</div></span></label>
+          <div style="display:flex;gap:10px;"><button class="btn btn--outline" type="button" data-co-next="1">Back</button><button class="btn btn--primary" type="button" data-co-next="3">Continue to payment</button></div>
+        </div>
+        <div data-co="3" class="form-stack" hidden>
+          <h2>Payment placeholder (preview only)</h2>
+          <div class="rx-panel"><strong>No real payment happens here</strong><p class="small">In the live site, Cherilyn Pharmacy connects their approved Nigerian payment provider (e.g. Paystack or Flutterwave) in their own name.</p></div>
+          <div style="display:flex;gap:10px;"><button class="btn btn--outline" type="button" data-co-next="2">Back</button><button class="btn btn--primary" type="button" data-co-next="4">Review demo order</button></div>
+        </div>
+        <div data-co="4" class="form-stack" hidden>
+          <h2>Review preview order</h2>
+          <p class="small muted" id="co-summary"></p>
+          <div style="display:flex;gap:10px;"><button class="btn btn--outline" type="button" data-co-next="3">Back</button><button class="btn btn--orange" type="button" id="co-confirm">Place mock preview order</button></div>
+        </div>
+        <div data-co="5" class="form-stack" style="text-align:center;" hidden>
+          <h2 style="color:var(--green-dark);">Mock order recorded (preview)</h2>
+          <p class="muted">No payment was charged and no order was sent. Reference: <strong>CHR-PREVIEW-DEMO</strong></p>
+          <div><a class="btn btn--primary" href="index.html">Back to homepage</a></div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script><script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script><script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var pills = document.querySelectorAll("#co-pills .step-pill");
+    function go(step) {
+      document.querySelectorAll("[data-co]").forEach(function (el) { el.hidden = Number(el.getAttribute("data-co")) !== step; });
+      pills.forEach(function (p, i) { p.classList.toggle("is-active", i + 1 === step); p.classList.toggle("is-done", i + 1 < step); });
+      if (step === 4) {
+        var t = window.CHR_STORE.getTotals();
+        var ship = document.querySelector('input[name="coShip"]:checked').value;
+        document.getElementById("co-summary").textContent = t.count + " item(s) | Subtotal " + window.CHR_STORE.formatNGN(t.subtotal) + " | " + ship + " | Demo only.";
+      }
+    }
+    document.querySelectorAll("[data-co-next]").forEach(function (b) {
+      b.addEventListener("click", function () { go(Number(b.getAttribute("data-co-next"))); });
+    });
+    document.getElementById("co-confirm").addEventListener("click", function () { window.CHR_STORE.clearCart(); go(5); });
+  });
+  </script>
+</body>
+</html>

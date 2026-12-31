@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Cart | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+  <main id="main">
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></nav><h1>Your cart</h1><p class="muted">Demo preview cart. No real payment or order is placed.</p></div></section>
+    <section class="section"><div class="container two-col">
+      <div class="card-box" id="cart-items-box"></div>
+      <aside class="card-box" style="display:grid;gap:12px;">
+        <h2>Order summary</h2>
+        <div style="display:flex;justify-content:space-between;"><span>Subtotal</span><strong id="c-sub">&#8358;0</strong></div>
+        <div style="display:flex;justify-content:space-between;color:var(--green-dark);" id="c-disc-row" hidden><span>Promo (CHERILYN10)</span><strong id="c-disc">-&#8358;0</strong></div>
+        <div style="display:flex;justify-content:space-between;"><span>Delivery</span><span class="small muted">Calculated after confirmation</span></div>
+        <hr style="border:0;border-top:1px solid var(--line);margin:4px 0;">
+        <div style="display:flex;justify-content:space-between;font-size:1.15rem;"><strong>Total (demo)</strong><strong id="c-total">&#8358;0</strong></div>
+        <form id="promo-form" style="display:flex;gap:8px;">
+          <label class="sr-only" for="promo-input">Promo code</label>
+          <input id="promo-input" type="text" placeholder="Demo code: CHERILYN10" style="flex:1;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);">
+          <button class="btn btn--outline btn--sm" type="submit">Apply</button>
+        </form>
+        <p class="small" id="promo-msg" aria-live="polite"></p>
+        <button class="btn btn--outline btn--sm" type="button" id="promo-remove" hidden>Remove promo code</button>
+        <a class="btn btn--orange btn--block" href="checkout.html">Continue to preview checkout</a>
+      </aside>
+    </div></section>
+  </main>
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script><script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script><script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var store = window.CHR_STORE, svg = window.CHR_SVG;
+    function render() {
+      var box = document.getElementById("cart-items-box");
+      var cart = store.getCart();
+      var t = store.getTotals();
+      if (!cart.length) {
+        box.innerHTML = '<div style="text-align:center;padding:24px;">' + svg.emptyIllustration("Your cart is empty") +
+          '<p class="muted" style="margin:10px 0 16px;">Add everyday items from the shop or upload a prescription.</p><a class="btn btn--primary" href="shop.html">Browse shop</a></div>';
+      } else {
+        box.innerHTML = cart.map(function (i) {
+          var p = store.getProduct(i.id); if (!p) return "";
+          return '<div class="cart-item"><div class="cart-item__img">' + svg.packshot(p) + '</div><div><strong>' + p.name + '</strong><div class="small muted">' + store.formatNGN(p.priceNGN) + ' each</div><div class="qty-step" style="margin-top:6px;"><button type="button" data-qty-dec="' + p.id + '">-</button><span>' + i.qty + '</span><button type="button" data-qty-inc="' + p.id + '">+</button></div></div><div style="text-align:right;"><strong>' + store.formatNGN(p.priceNGN * i.qty) + '</strong><div><button class="btn btn--outline btn--sm" style="margin-top:6px;" type="button" data-remove-cart="' + p.id + '">Remove</button></div></div></div>';
+        }).join("");
+      }
+      document.getElementById("c-sub").textContent = store.formatNGN(t.subtotal);
+      document.getElementById("c-total").textContent = store.formatNGN(t.total);
+      var dr = document.getElementById("c-disc-row"), pr = document.getElementById("promo-remove");
+      if (t.discount > 0) {
+        dr.hidden = false; pr.hidden = false;
+        document.getElementById("c-disc").textContent = "-" + store.formatNGN(t.discount);
+      } else { dr.hidden = true; pr.hidden = true; }
+    }
+    document.getElementById("promo-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      var res = store.applyPromo(document.getElementById("promo-input").value);
+      var msg = document.getElementById("promo-msg");
+      msg.style.color = res.ok ? "var(--green-dark)" : "var(--red)";
+      msg.textContent = res.msg;
+    });
+    document.getElementById("promo-remove").addEventListener("click", function () { store.clearPromo(); });
+    document.addEventListener("chr:store-update", render);
+    render();
+  });
+  </script>
+</body>
+</html>

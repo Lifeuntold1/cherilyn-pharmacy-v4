@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Talk to a Pharmacist | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+  <main id="main">
+    <section class="page-hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow">Pharmacist Consultation</span>
+          <h1>Ask about <span class="highlight-word" id="typing-word">dosing</span>.</h1>
+          <p class="hero__sub">Get clear, calm guidance on how to take your medicines, possible interactions, or when to see a doctor.</p>
+        </div>
+        <div class="hero-media" style="aspect-ratio:4/5;max-height:420px;margin-inline:auto;">
+          <img src="assets/images/consult-clinician-001.jpg" alt="Nigerian pharmacist portrait in a bright consultation room" width="800" height="1000">
+          <span class="hero-chip hero-chip--br">Preview clinician card (DEMO)</span>
+        </div>
+      </div>
+    </section>
+    <section class="section"><div class="container" style="max-width:740px;">
+      <div class="card-box">
+        <h2>Request a consultation (preview)</h2>
+        <form class="form-stack" id="consult-form" style="margin-top:16px;">
+          <div class="field"><label for="cs-name">Full name</label><input id="cs-name" type="text" required></div>
+          <div class="field"><label for="cs-contact">Phone or email</label><input id="cs-contact" type="text" required></div>
+          <div class="field"><label for="cs-concern">What would you like help with?</label><textarea id="cs-concern" rows="3" required placeholder="Short question, do not share full medical history here."></textarea></div>
+          <div class="field"><label for="cs-time">Preferred time</label><select id="cs-time"><option>Morning</option><option>Afternoon</option><option>Anytime (confirm hours)</option></select></div>
+          <button class="btn btn--primary" type="submit">Request consultation (preview)</button>
+          <p class="small" id="cs-msg" style="font-weight:700;color:var(--green-dark);" aria-live="polite"></p>
+        </form>
+      </div>
+    </div></section>
+  </main>
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script><script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script><script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    var words = ["dosing", "refills", "interactions", "blood pressure", "family wellness"];
+    var el = document.getElementById("typing-word");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (!reduce && el) {
+      var wi = 0, ci = words[0].length, del = true;
+      function tick() {
+        var w = words[wi];
+        if (del) {
+          ci--; el.textContent = w.slice(0, ci) || " ";
+          if (ci <= 0) { del = false; wi = (wi + 1) % words.length; setTimeout(tick, 220); }
+          else setTimeout(tick, 35);
+        } else {
+          ci++; el.textContent = w.slice(0, ci);
+          if (ci >= w.length) { del = true; setTimeout(tick, 1400); }
+          else setTimeout(tick, 65);
+        }
+      }
+      setTimeout(tick, 1400);
+    }
+    document.getElementById("consult-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("cs-msg").textContent = "Consultation request preview recorded. Nothing was sent externally.";
+    });
+  });
+  </script>
+</body>
+</html>

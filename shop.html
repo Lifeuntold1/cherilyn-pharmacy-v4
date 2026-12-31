@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Shop | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+
+  <main id="main">
+    <section class="page-hero">
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Breadcrumb"><a href="index.html">Home</a><span>/</span><span>Shop</span></nav>
+        <h1>Shop health essentials</h1>
+        <p class="muted" style="margin-top:6px;">48 demo products for preview. Final stock and prices confirmed by Cherilyn Pharmacy.</p>
+      </div>
+    </section>
+
+    <section class="section" style="padding-top:24px;">
+      <div class="container">
+        <div class="rx-banner">
+          <div><strong>Filter by prescription status</strong><p class="small muted">Rx items cannot be added directly to cart.</p></div>
+          <div class="rx-radios" role="radiogroup" aria-label="Prescription filter">
+            <label><input type="radio" name="rxFilter" value="all" checked> All items</label>
+            <label><input type="radio" name="rxFilter" value="otc"> Over-the-counter</label>
+            <label><input type="radio" name="rxFilter" value="rx"> Prescription only (Rx)</label>
+          </div>
+        </div>
+
+        <div class="shop-toolbar">
+          <p class="small" id="shop-count" style="font-weight:700;">Showing 0 products</p>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;">
+            <label class="sr-only" for="shop-search">Search within results</label>
+            <input id="shop-search" type="search" placeholder="Filter by name..." style="height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line-strong);">
+            <label class="sr-only" for="shop-sort">Sort products</label>
+            <select id="shop-sort" style="height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line-strong);background:#fff;font-weight:600;">
+              <option value="relevance">Sort: Relevance</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="popular">Popularity</option>
+              <option value="newest">Newest</option>
+            </select>
+            <button class="btn btn--outline btn--sm" type="button" id="shop-reset">Reset</button>
+          </div>
+        </div>
+
+        <div class="shop-layout">
+          <aside class="filter-rail" aria-label="Product filters" id="desktop-filters">
+            <div class="filter-group"><h3>Categories (12)</h3><div class="filter-list" id="filter-cats"></div></div>
+            <div class="filter-group"><h3>Deals &amp; Stock</h3>
+              <div class="filter-list">
+                <label><input type="checkbox" id="filter-deals"> On discount / Hot Deals</label>
+                <label><input type="checkbox" id="filter-instock"> In stock only</label>
+              </div>
+            </div>
+            <div class="filter-group"><h3>Max Price (&#8358;)</h3>
+              <input id="filter-price-range" type="range" min="1500" max="45000" step="500" value="45000" style="width:100%;">
+              <p class="small muted" id="filter-price-label">Up to &#8358;45,000</p>
+            </div>
+            <div class="filter-group"><h3>Brands (Fictional Demo)</h3>
+              <input id="filter-brand-q" type="search" placeholder="Find brand..." style="width:100%;height:36px;padding:0 10px;border-radius:8px;border:1px solid var(--line-strong);margin-bottom:8px;">
+              <div class="filter-list" id="filter-brands"></div>
+            </div>
+          </aside>
+
+          <div>
+            <div class="shop-grid" id="shop-grid"></div>
+            <div class="pagination" id="shop-pagination"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <button class="btn btn--primary mobile-filter-pill" type="button" id="mob-filter-open">Filters</button>
+    <div class="sheet-backdrop" id="sheet-backdrop" hidden></div>
+    <div class="filter-sheet" id="filter-sheet" role="dialog" aria-modal="true" aria-label="Mobile product filters" hidden>
+      <div class="filter-sheet__head"><strong>Filters</strong><button class="btn btn--outline btn--sm" type="button" id="mob-filter-close">Close</button></div>
+      <div class="filter-sheet__body" id="mob-filter-body"></div>
+      <div class="filter-sheet__foot">
+        <button class="btn btn--outline" type="button" id="mob-filter-clear">Clear</button>
+        <button class="btn btn--primary" type="button" id="mob-filter-apply">Apply</button>
+      </div>
+    </div>
+  </main>
+
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script>
+  <script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script>
+  <script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/layout.js" defer></script>
+  <script src="js/shop.js" defer></script>
+</body>
+</html>

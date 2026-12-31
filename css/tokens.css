@@ -1,0 +1,41 @@
+/* Cherilyn Pharmacy v4 design tokens
+ * Clinical blue/white identity + sparing orange accent.
+ */
+:root {
+  --navy: #0b2a4a;
+  --navy-deep: #061b31;
+  --blue: #0b4f8c;
+  --blue-action: #1280c7;
+  --blue-soft: #e8f3fc;
+  --bg-alt: #f4f8fc;
+  --white: #ffffff;
+  --orange: #ea580c;
+  --orange-hover: #c2410c;
+  --orange-soft: #fff3eb;
+  --green: #159a6c;
+  --green-dark: #0d6e4c;
+  --green-soft: #e8f7f1;
+  --amber-dark: #7a4c00;
+  --amber-soft: #fff6e6;
+  --red: #b42318;
+  --red-soft: #fef2f2;
+  --ink: #0f1d2a;
+  --muted: #3c4f61;
+  --line: #d6e4f0;
+  --line-strong: #b2cde3;
+
+  --font-display: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-body: "Plus Jakarta Sans", "Segoe UI", system-ui, -apple-system, sans-serif;
+
+  --container: 1280px;
+  --radius-card: 18px;
+  --radius-sm: 12px;
+  --radius-pill: 999px;
+
+  --shadow-card: 0 10px 28px -14px rgba(11, 42, 74, 0.14), 0 2px 6px rgba(11, 42, 74, 0.04);
+  --shadow-hover: 0 18px 40px -16px rgba(11, 42, 74, 0.22);
+  --shadow-float: 0 12px 32px -8px rgba(11, 42, 74, 0.28);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur: 220ms;
+}

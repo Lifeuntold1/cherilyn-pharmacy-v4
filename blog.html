@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Health Tips | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+  <main id="main">
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Health Tips</span></nav><h1>Health tips</h1><p class="muted">Plain family health articles. General education only, not personal medical advice.</p></div></section>
+    <section class="section"><div class="container form-stack" id="blog-list" style="gap:24px;"></div></section>
+  </main>
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script><script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script><script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("blog-list").innerHTML = window.CHR_SITE.blog.map(function (b) {
+      return '<article class="card-box" id="'+b.id+'" style="display:grid;gap:14px;"><img src="'+b.image+'" alt="'+b.title+'" style="width:100%;max-height:320px;object-fit:cover;border-radius:14px;"><span class="small" style="color:var(--blue-action);font-weight:700;">'+b.tag+' | '+b.read+'</span><h2>'+b.title+'</h2><p class="muted">'+b.excerpt+' Always confirm personal health decisions with a qualified doctor or pharmacist.</p></article>';
+    }).join("");
+  });
+  </script>
+</body>
+</html>

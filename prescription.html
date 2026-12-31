@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en-NG">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Upload Prescription | Cherilyn Pharmacy Woji</title>
+  <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
+  <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+  <div id="chr-header-slot"></div>
+  <main id="main">
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Upload Prescription</span></nav><h1>Upload your prescription</h1><p class="muted">Preview flow only. Files selected here never leave your browser.</p></div></section>
+    <section class="section"><div class="container" style="max-width:740px;">
+      <div class="card-box">
+        <form class="form-stack" id="rx-form">
+          <div class="rx-panel"><strong>Privacy note (Preview mode)</strong><p class="small">Do not attach real medical records in this preview. Selecting a file only previews its filename locally.</p></div>
+          <div class="field"><label for="rx-name">Your name</label><input id="rx-name" type="text" required></div>
+          <div class="field"><label for="rx-contact">Phone or email</label><input id="rx-contact" type="text" required></div>
+          <div class="field"><label for="rx-file">Prescription photo or PDF (local preview only)</label><input id="rx-file" type="file" accept="image/*,.pdf"><p class="small muted" id="rx-file-info">No file selected.</p></div>
+          <div class="field"><label for="rx-note">Delivery or pickup preference</label><select id="rx-note"><option>Pickup at 31 Circular Road, Woji</option><option>Ask about home delivery</option></select></div>
+          <button class="btn btn--orange" type="submit">Submit prescription request (preview)</button>
+          <p class="small" id="rx-msg" style="font-weight:700;color:var(--green-dark);" aria-live="polite"></p>
+        </form>
+      </div>
+    </div></section>
+  </main>
+  <div id="chr-footer-slot"></div>
+  <script src="js/data/categories.js" defer></script><script src="js/data/site.js" defer></script>
+  <script src="js/data/products.js" defer></script><script src="js/svg-assets.js" defer></script>
+  <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
+  <script>
+  document.addEventListener("DOMContentLoaded", function () {
+    document.getElementById("rx-file").addEventListener("change", function (e) {
+      var f = e.target.files[0];
+      document.getElementById("rx-file-info").textContent = f ? "Selected locally: " + f.name + " (" + Math.round(f.size/1024) + " KB) — not uploaded." : "No file selected.";
+    });
+    document.getElementById("rx-form").addEventListener("submit", function (e) {
+      e.preventDefault();
+      document.getElementById("rx-msg").textContent = "Preview complete! Nothing was uploaded or stored. After launch, our pharmacist will review Rx requests privately.";
+    });
+  });
+  </script>
+</body>
+</html>
