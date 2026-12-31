@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Account Preview | Cherilyn Pharmacy Woji</title>
+  <title>Account | Cherilyn Pharmacy Woji</title>
   <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
   <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <div id="chr-header-slot"></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Account</span></nav><h1>Account preview</h1><p class="muted">UI-only preview. No real authentication or personal records stored.</p></div></section>
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Account</span></nav><h1>Account</h1><p class="muted">Manage your wishlist, orders and saved details.</p></div></section>
     <section class="section"><div class="container">
       <div class="tabs-bar" role="tablist">
         <button class="tab-btn" type="button" role="tab" aria-selected="true" data-tab="login">Log in / Sign up</button>
@@ -22,16 +22,16 @@
       </div>
       <div class="card-box" data-panel="login" style="max-width:520px;">
         <form class="form-stack" id="acc-form">
-          <h2>Preview sign in</h2>
+          <h2>Sign in</h2>
           <div class="field"><label for="acc-email">Email</label><input id="acc-email" type="email" required></div>
           <div class="field"><label for="acc-pass">Password</label><input id="acc-pass" type="password" required></div>
-          <button class="btn btn--primary" type="submit">Sign in (UI preview)</button>
+          <button class="btn btn--primary" type="submit">Sign in</button>
           <p class="small muted" id="acc-msg" aria-live="polite"></p>
         </form>
       </div>
       <div class="card-box" data-panel="wishlist" hidden><div class="shop-grid" id="wish-grid"></div></div>
       <div class="card-box" data-panel="orders" id="orders-panel" hidden></div>
-      <div class="card-box" data-panel="addresses" hidden><h2>Saved addresses</h2><p class="muted" style="margin-top:8px;">Address book will connect to customer accounts after launch approval.</p></div>
+      <div class="card-box" data-panel="addresses" hidden><h2>Saved addresses</h2><p class="muted" style="margin-top:8px;">Add delivery addresses after signing in.</p></div>
     </div></section>
   </main>
   <div id="chr-footer-slot"></div>
@@ -40,12 +40,12 @@
   <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var store = window.CHR_STORE, svg = window.CHR_SVG;
-    document.getElementById("orders-panel").innerHTML = '<div style="text-align:center;padding:24px;">' + svg.emptyIllustration("No live orders yet") + '<p class="small muted" style="margin-top:8px;">Orders and monthly refills appear here after launch.</p></div>';
+    var store = window.CHR_STORE;
+    document.getElementById("orders-panel").innerHTML = '<div style="text-align:center;padding:24px;"><img src="assets/images/empty/empty-orders.jpg" alt="No orders yet" width="220" height="160" style="margin:0 auto 12px;border-radius:14px;object-fit:cover;"><strong>No orders yet</strong><p class="small muted" style="margin-top:6px;">Your orders and monthly refills will appear here.</p></div>';
     function renderWish() {
       var list = store.getWish().map(store.getProduct).filter(Boolean);
       var el = document.getElementById("wish-grid");
-      el.innerHTML = list.length ? list.map(store.renderCard).join("") : '<div style="grid-column:1/-1;text-align:center;padding:24px;">' + svg.emptyIllustration("Wishlist is empty") + '</div>';
+      el.innerHTML = list.length ? list.map(store.renderCard).join("") : '<div style="grid-column:1/-1;text-align:center;padding:24px;"><img src="assets/images/empty/empty-wishlist.jpg" alt="Wishlist is empty" width="220" height="160" style="margin:0 auto 12px;border-radius:14px;object-fit:cover;"><strong>Your wishlist is empty</strong></div>';
     }
     document.querySelectorAll(".tab-btn").forEach(function (b) {
       b.addEventListener("click", function () {
@@ -57,7 +57,7 @@
     });
     document.getElementById("acc-form").addEventListener("submit", function (e) {
       e.preventDefault();
-      document.getElementById("acc-msg").textContent = "Preview mode only. Real authentication is enabled after launch approval.";
+      document.getElementById("acc-msg").textContent = "Sign-in is not active on this site yet. Email cherilynpharmacy21@gmail.com for assistance.";
     });
     document.addEventListener("chr:store-update", renderWish);
     renderWish();

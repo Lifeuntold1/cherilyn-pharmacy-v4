@@ -197,23 +197,32 @@
   transition: transform 200ms var(--ease), border-color 200ms var(--ease), box-shadow 200ms var(--ease);
 }
 .svc-chip:hover { transform: translateY(-3px); border-color: var(--blue-action); box-shadow: var(--shadow-card); }
-.svc-chip__disc {
-  width: 48px; height: 48px; border-radius: 50%;
-  display: grid; place-items: center; background: var(--blue-soft); color: var(--blue);
+.svc-chip__thumb {
+  width: 56px; height: 56px; border-radius: 50%; object-fit: cover;
+  border: 2px solid var(--blue-soft); flex-shrink: 0;
 }
-.svc-chip--alt .svc-chip__disc { background: var(--orange-soft); color: var(--orange); }
 .svc-chip__label { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
 
-/* 5. Promo Carousel (6 slides) */
+/* 5. Promo Carousel (6 full-bleed photo slides) */
 .promo-wrap { position: relative; border-radius: 22px; overflow: hidden; border: 1px solid var(--line); }
 .promo-track { display: flex; transition: transform 500ms var(--ease); }
-.promo-slide {
-  min-width: 100%; padding: 36px 24px;
-  display: grid; gap: 18px; align-items: center;
+.promo-slide--img {
+  min-width: 100%; min-height: 290px; position: relative;
+  display: flex; align-items: center; padding: 36px 24px 52px; overflow: hidden;
+  background: var(--navy);
 }
-@media (min-width: 768px) { .promo-slide { grid-template-columns: 1.15fr 0.85fr; padding: 48px 56px; } }
-.promo-slide h3 { font-size: clamp(1.5rem, 2.8vw, 2.2rem); color: var(--navy); margin-top: 8px; }
-.promo-slide p { color: var(--muted); margin-top: 10px; max-width: 48ch; }
+@media (min-width: 768px) { .promo-slide--img { min-height: 360px; padding: 48px 64px; } }
+.promo-slide__bg {
+  position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+}
+.promo-slide__scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(90deg, rgba(6,27,49,0.88) 0%, rgba(6,27,49,0.62) 56%, rgba(6,27,49,0.22) 100%);
+}
+.promo-slide__content { position: relative; z-index: 2; max-width: 520px; }
+.promo-eyebrow { background: rgba(255,255,255,0.18); color: #ffffff; }
+.promo-slide__content h3 { font-size: clamp(1.5rem, 2.8vw, 2.3rem); color: #ffffff; margin-top: 8px; }
+.promo-slide__content p { color: #e8f2fc; margin-top: 10px; max-width: 44ch; }
 .promo-arrow {
   position: absolute; top: 50%; transform: translateY(-50%); z-index: 5;
   width: 42px; height: 42px; border-radius: 50%; border: 1px solid var(--line-strong);
@@ -228,10 +237,10 @@
 }
 .promo-dot {
   width: 10px; height: 10px; border-radius: 999px; border: 0;
-  background: rgba(11,42,74,0.28); cursor: pointer; padding: 0;
+  background: rgba(255,255,255,0.45); cursor: pointer; padding: 0;
   transition: width 220ms var(--ease), background-color 220ms var(--ease);
 }
-.promo-dot[aria-current="true"] { width: 28px; background: var(--blue); }
+.promo-dot[aria-current="true"] { width: 28px; background: #ffffff; }
 
 /* 6 & 12. Horizontal Product Rails + Cards */
 .rail-wrap { position: relative; }
@@ -263,8 +272,8 @@
   position: relative; border-radius: 14px; background: var(--bg-alt);
   aspect-ratio: 4 / 3; overflow: hidden; display: grid; place-items: center; text-decoration: none;
 }
-.p-card__media svg { width: 82%; height: 82%; transition: transform 300ms var(--ease); }
-.p-card:hover .p-card__media svg { transform: scale(1.05); }
+.p-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 300ms var(--ease); }
+.p-card:hover .p-card__media img { transform: scale(1.05); }
 .p-badge {
   position: absolute; top: 8px; left: 8px; padding: 3px 8px;
   border-radius: var(--radius-pill); background: var(--orange); color: var(--white);
@@ -293,21 +302,21 @@
 .p-stock--out { color: var(--red); }
 .p-card__actions { display: grid; gap: 6px; margin-top: 4px; }
 
-/* 7. Category Discs (12) */
-.cat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-@media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(4, 1fr); } }
-@media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(6, 1fr); gap: 20px; } }
-.cat-disc {
-  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px;
+/* 7. Category Cards (12 real drug packshots, no discs or icons) */
+.cat-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+@media (min-width: 768px) { .cat-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
+@media (min-width: 1024px) { .cat-grid { grid-template-columns: repeat(6, 1fr); gap: 16px; } }
+.cat-card {
+  display: flex; flex-direction: column; overflow: hidden;
+  border-radius: 16px; border: 1px solid var(--line); background: var(--white);
   text-decoration: none; color: var(--navy);
+  transition: transform 220ms var(--ease), box-shadow 220ms var(--ease), border-color 220ms var(--ease);
 }
-.cat-disc__circle {
-  width: 76px; height: 76px; border-radius: 50%; display: grid; place-items: center;
-  border: 1px solid var(--line); transition: transform 240ms var(--ease), box-shadow 240ms var(--ease);
-}
-@media (min-width: 1024px) { .cat-disc__circle { width: 108px; height: 108px; } }
-.cat-disc:hover .cat-disc__circle { transform: scale(1.06); box-shadow: var(--shadow-card); }
-.cat-disc__name { font-size: 0.82rem; font-weight: 700; line-height: 1.25; }
+.cat-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--line-strong); }
+.cat-card__media { aspect-ratio: 4 / 3; overflow: hidden; background: var(--bg-alt); }
+.cat-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 280ms var(--ease); }
+.cat-card:hover .cat-card__media img { transform: scale(1.04); }
+.cat-card__name { padding: 10px 10px 12px; font-size: 0.84rem; font-weight: 700; line-height: 1.25; text-align: center; }
 
 /* 8. Health Need Chips (8) */
 .need-chips { display: flex; flex-wrap: wrap; gap: 10px; }
@@ -319,20 +328,21 @@
 }
 .need-chip:hover { background: var(--blue); border-color: var(--blue); color: var(--white); }
 
-/* 9. Care Services Grid (6 cards) */
+/* 9. Care Services Grid (6 photo-top cards) */
 .svc-grid { display: grid; gap: 16px; }
 @media (min-width: 768px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-.svc-card {
+.svc-card--photo {
   background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-card);
-  padding: 24px; display: flex; flex-direction: column; gap: 10px;
+  overflow: hidden; display: flex; flex-direction: column;
   transition: transform 220ms var(--ease), box-shadow 220ms var(--ease);
 }
-.svc-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
-.svc-card--featured { background: linear-gradient(155deg, var(--navy), var(--blue)); color: var(--white); border-color: transparent; }
-.svc-card--featured h3 { color: var(--white); }
-.svc-card--featured p { color: #e2effb; }
-.svc-card--featured a { color: #ffd9be; font-weight: 700; }
+.svc-card--photo:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.svc-card__media { aspect-ratio: 16 / 10; overflow: hidden; background: var(--bg-alt); }
+.svc-card__media img { width: 100%; height: 100%; object-fit: cover; transition: transform 320ms var(--ease); }
+.svc-card--photo:hover .svc-card__media img { transform: scale(1.04); }
+.svc-card__body { padding: 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+.svc-card__link { margin-top: auto; padding-top: 6px; font-weight: 700; font-size: 0.9rem; text-decoration: none; }
 
 /* 10. Hot Deals Band */
 .deals-band {
@@ -346,33 +356,35 @@
 @media (min-width: 768px) { .deals-grid { grid-template-columns: repeat(3, 1fr); gap: 16px; } }
 @media (min-width: 1024px) { .deals-grid { grid-template-columns: repeat(6, 1fr); } }
 
-/* 11. Promo Banners Pair */
+/* 11. Wide Full-Bleed Promo Banners Pair */
 .banner-pair { display: grid; gap: 16px; }
 @media (min-width: 768px) { .banner-pair { grid-template-columns: 1fr 1fr; gap: 20px; } }
-.promo-banner {
-  border-radius: 20px; padding: 28px; display: flex; flex-direction: column;
-  justify-content: space-between; gap: 16px; border: 1px solid var(--line);
+.promo-banner--img {
+  position: relative; border-radius: 20px; overflow: hidden; min-height: 240px;
+  display: flex; align-items: flex-end; padding: 28px; background: var(--navy);
 }
+.promo-banner__bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0; }
+.promo-banner__scrim {
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(180deg, rgba(6,27,49,0.22) 0%, rgba(6,27,49,0.86) 100%);
+}
+.promo-banner__content { position: relative; z-index: 2; max-width: 440px; }
+.promo-banner__content h3 { color: #ffffff; font-size: 1.45rem; }
+.promo-banner__content p { color: #e8f2fc; margin-top: 8px; }
 
-/* 13. Why Us + 14. Business/Partners + 15. Reviews + 16. Blog */
+/* 13. Why Us + Care You Can Talk To + Blog */
 .grid-4 { display: grid; gap: 16px; }
 @media (min-width: 768px) { .grid-4 { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 1024px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
 .why-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px; }
-.partner-row { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-top: 20px; }
-@media (min-width: 768px) { .partner-row { grid-template-columns: repeat(5, 1fr); } }
-.partner-box {
-  height: 64px; border-radius: 12px; background: var(--bg-alt);
-  border: 1.5px dashed var(--line-strong); display: grid; place-items: center;
-  font-size: 0.78rem; font-weight: 700; color: var(--muted);
-}
+.why-num { display: inline-block; font-size: 1.6rem; font-weight: 800; color: var(--blue-action); margin-bottom: 10px; line-height: 1; }
 
-.reviews-grid { display: grid; gap: 16px; }
-@media (min-width: 768px) { .reviews-grid { grid-template-columns: repeat(2, 1fr); } }
-@media (min-width: 1024px) { .reviews-grid { grid-template-columns: repeat(3, 1fr); } }
-.rev-card { background: var(--white); border: 1px solid var(--line); border-radius: var(--radius-card); padding: 22px; display: flex; flex-direction: column; gap: 12px; }
-.rev-head { display: flex; align-items: center; gap: 12px; }
-.rev-avatar { width: 42px; height: 42px; border-radius: 50%; background: var(--blue-soft); color: var(--navy); font-weight: 800; display: grid; place-items: center; flex-shrink: 0; }
+.trust-split { display: grid; gap: 28px; align-items: center; }
+@media (min-width: 1024px) { .trust-split { grid-template-columns: 0.9fr 1.1fr; gap: 40px; } }
+.trust-split img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 20px; box-shadow: var(--shadow-card); }
+.trust-list { display: grid; gap: 14px; }
+.trust-row { background: var(--white); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; }
+.trust-row p { margin-top: 4px; }
 
 .blog-grid { display: grid; gap: 18px; }
 @media (min-width: 768px) { .blog-grid { grid-template-columns: repeat(3, 1fr); } }

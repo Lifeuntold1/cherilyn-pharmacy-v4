@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <title>Cart | Cherilyn Pharmacy Woji</title>
+  <title>Your Cart | Cherilyn Pharmacy Woji</title>
   <link rel="icon" type="image/jpeg" href="assets/brand/cherilyn-logo-150.jpg">
   <link rel="stylesheet" href="css/tokens.css"><link rel="stylesheet" href="css/base.css">
   <link rel="stylesheet" href="css/components.css"><link rel="stylesheet" href="css/pages.css">
@@ -12,7 +12,7 @@
   <a class="skip-link" href="#main">Skip to main content</a>
   <div id="chr-header-slot"></div>
   <main id="main">
-    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></nav><h1>Your cart</h1><p class="muted">Demo preview cart. No real payment or order is placed.</p></div></section>
+    <section class="page-hero"><div class="container"><nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><span>Cart</span></nav><h1>Your cart</h1><p class="muted">Review your items before checkout.</p></div></section>
     <section class="section"><div class="container two-col">
       <div class="card-box" id="cart-items-box"></div>
       <aside class="card-box" style="display:grid;gap:12px;">
@@ -21,15 +21,15 @@
         <div style="display:flex;justify-content:space-between;color:var(--green-dark);" id="c-disc-row" hidden><span>Promo (CHERILYN10)</span><strong id="c-disc">-&#8358;0</strong></div>
         <div style="display:flex;justify-content:space-between;"><span>Delivery</span><span class="small muted">Calculated after confirmation</span></div>
         <hr style="border:0;border-top:1px solid var(--line);margin:4px 0;">
-        <div style="display:flex;justify-content:space-between;font-size:1.15rem;"><strong>Total (demo)</strong><strong id="c-total">&#8358;0</strong></div>
+        <div style="display:flex;justify-content:space-between;font-size:1.15rem;"><strong>Total</strong><strong id="c-total">&#8358;0</strong></div>
         <form id="promo-form" style="display:flex;gap:8px;">
           <label class="sr-only" for="promo-input">Promo code</label>
-          <input id="promo-input" type="text" placeholder="Demo code: CHERILYN10" style="flex:1;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);">
+          <input id="promo-input" type="text" placeholder="Promo code" style="flex:1;height:42px;padding:0 12px;border-radius:10px;border:1px solid var(--line-strong);">
           <button class="btn btn--outline btn--sm" type="submit">Apply</button>
         </form>
         <p class="small" id="promo-msg" aria-live="polite"></p>
         <button class="btn btn--outline btn--sm" type="button" id="promo-remove" hidden>Remove promo code</button>
-        <a class="btn btn--orange btn--block" href="checkout.html">Continue to preview checkout</a>
+        <a class="btn btn--orange btn--block" href="checkout.html">Proceed to checkout</a>
       </aside>
     </div></section>
   </main>
@@ -39,18 +39,17 @@
   <script src="js/store.js" defer></script><script src="js/layout.js" defer></script>
   <script>
   document.addEventListener("DOMContentLoaded", function () {
-    var store = window.CHR_STORE, svg = window.CHR_SVG;
+    var store = window.CHR_STORE;
     function render() {
       var box = document.getElementById("cart-items-box");
       var cart = store.getCart();
       var t = store.getTotals();
       if (!cart.length) {
-        box.innerHTML = '<div style="text-align:center;padding:24px;">' + svg.emptyIllustration("Your cart is empty") +
-          '<p class="muted" style="margin:10px 0 16px;">Add everyday items from the shop or upload a prescription.</p><a class="btn btn--primary" href="shop.html">Browse shop</a></div>';
+        box.innerHTML = '<div style="text-align:center;padding:24px;"><img src="assets/images/empty/empty-cart.jpg" alt="Empty cart" width="240" height="170" style="margin:0 auto 12px;border-radius:14px;object-fit:cover;"><strong>Your cart is empty</strong><p class="muted" style="margin:8px 0 16px;">Add everyday items from the shop or upload a prescription.</p><a class="btn btn--primary" href="shop.html">Browse shop</a></div>';
       } else {
         box.innerHTML = cart.map(function (i) {
           var p = store.getProduct(i.id); if (!p) return "";
-          return '<div class="cart-item"><div class="cart-item__img">' + svg.packshot(p) + '</div><div><strong>' + p.name + '</strong><div class="small muted">' + store.formatNGN(p.priceNGN) + ' each</div><div class="qty-step" style="margin-top:6px;"><button type="button" data-qty-dec="' + p.id + '">-</button><span>' + i.qty + '</span><button type="button" data-qty-inc="' + p.id + '">+</button></div></div><div style="text-align:right;"><strong>' + store.formatNGN(p.priceNGN * i.qty) + '</strong><div><button class="btn btn--outline btn--sm" style="margin-top:6px;" type="button" data-remove-cart="' + p.id + '">Remove</button></div></div></div>';
+          return '<div class="cart-item"><div class="cart-item__img"><img src="' + p.image + '" alt="' + p.imageAlt.replace(/"/g, "") + '" width="64" height="52" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"></div><div><strong>' + p.name + '</strong><div class="small muted">' + store.formatNGN(p.priceNGN) + ' each</div><div class="qty-step" style="margin-top:6px;"><button type="button" data-qty-dec="' + p.id + '">-</button><span>' + i.qty + '</span><button type="button" data-qty-inc="' + p.id + '">+</button></div></div><div style="text-align:right;"><strong>' + store.formatNGN(p.priceNGN * i.qty) + '</strong><div><button class="btn btn--outline btn--sm" style="margin-top:6px;" type="button" data-remove-cart="' + p.id + '">Remove</button></div></div></div>';
         }).join("");
       }
       document.getElementById("c-sub").textContent = store.formatNGN(t.subtotal);

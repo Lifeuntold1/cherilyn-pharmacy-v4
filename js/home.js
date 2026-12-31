@@ -1,4 +1,4 @@
-/* Homepage renderer: exact V3.6 sections 3-19 counts & interactions */
+/* Homepage renderer: real photography everywhere, zero representational SVGs, zero partner boxes, zero fake reviews */
 (function () {
   "use strict";
 
@@ -10,42 +10,38 @@
   var needs = window.CHR_HEALTH_NEEDS || [];
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* 4. Service Chips (7) */
+  /* Service Chips (7) with real photo thumbs */
   var chipsEl = document.getElementById("service-chips");
   if (chipsEl) {
-    chipsEl.innerHTML = site.serviceChips.map(function (c, i) {
+    chipsEl.innerHTML = site.serviceChips.map(function (c) {
       return (
-        '<a class="svc-chip' + (i % 2 === 1 ? ' svc-chip--alt' : '') + '" href="' + c.href + '">' +
-        '<span class="svc-chip__disc">' + svg.icon(c.icon, 22) + '</span>' +
+        '<a class="svc-chip" href="' + c.href + '">' +
+        '<img class="svc-chip__thumb" src="' + c.image + '" alt="' + c.label + '" width="56" height="56" loading="lazy">' +
         '<span class="svc-chip__label">' + c.label + '</span>' +
         '</a>'
       );
     }).join("");
   }
 
-  /* 5. Promo Carousel (6 slides, distinct visual per slide) */
+  /* Promo Carousel (6 full-bleed photo slides with dark scrim for contrast) */
   var track = document.getElementById("promo-track");
   var dotsEl = document.getElementById("promo-dots");
   if (track && dotsEl) {
-    var slideVisuals = [
-      '<div style="display:grid;place-items:center;">' + svg.packshot(products[1] || products[0]) + '</div>',
-      '<img src="assets/images/blog-bp-check-001.jpg" alt="Blood pressure monitor cuff on desk" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow-card);">',
-      '<img src="assets/images/blog-vitamins-001.jpg" alt="Amber vitamin bottles on pale blue linen" style="width:100%;max-height:240px;object-fit:cover;border-radius:16px;box-shadow:var(--shadow-card);">',
-      '<div style="display:grid;place-items:center;">' + svg.packshot(products[30] || products[0]) + '</div>',
-      '<div style="display:grid;place-items:center;">' + svg.packshot(products[41] || products[0]) + '</div>',
-      '<img src="assets/images/consult-clinician-001.jpg" alt="Friendly pharmacist portrait in consultation room" style="width:100%;max-height:240px;object-fit:cover;object-position:top;border-radius:16px;box-shadow:var(--shadow-card);">'
-    ];
-    track.innerHTML = site.promoSlides.map(function (s, idx) {
+    track.innerHTML = site.promoSlides.map(function (s) {
       return (
-        '<div class="promo-slide" style="background:' + s.bg + ';">' +
-        '<div><span class="eyebrow">' + s.tag + '</span><h3>' + s.title + '</h3><p>' + s.sub + '</p>' +
-        '<a class="btn btn--primary btn--sm" style="margin-top:16px;" href="' + s.href + '">' + s.cta + '</a></div>' +
-        '<div>' + slideVisuals[idx % slideVisuals.length] + '</div>' +
-        '</div>'
+        '<div class="promo-slide promo-slide--img">' +
+        '<img class="promo-slide__bg" src="' + s.image + '" alt="' + s.title + '" width="1600" height="700" loading="lazy">' +
+        '<div class="promo-slide__scrim" aria-hidden="true"></div>' +
+        '<div class="promo-slide__content">' +
+        '<span class="eyebrow promo-eyebrow">' + s.tag + '</span>' +
+        '<h3>' + s.title + '</h3>' +
+        '<p>' + s.sub + '</p>' +
+        '<a class="btn btn--orange btn--sm" style="margin-top:16px;" href="' + s.href + '">' + s.cta + '</a>' +
+        '</div></div>'
       );
     }).join("");
     dotsEl.innerHTML = site.promoSlides.map(function (_, i) {
-      return '<button class="promo-dot" type="button" aria-label="Slide ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
+      return '<button class="promo-dot promo-dot--light" type="button" aria-label="Slide ' + (i + 1) + '" aria-current="' + (i === 0) + '"></button>';
     }).join("");
 
     var idx = 0;
@@ -65,29 +61,30 @@
     wrap.addEventListener("focusin", function () { paused = true; });
     wrap.addEventListener("focusout", function () { paused = false; });
     if (!reduceMotion) {
-      window.setInterval(function () { if (!paused) go(idx + 1); }, 6000);
+      window.setInterval(function () { if (!paused) go(idx + 1); }, 5000);
     }
   }
 
-  /* 6. Trending Rail (12) */
+  /* Trending Rail (12) */
   var trendEl = document.getElementById("trending-rail");
   if (trendEl) {
     trendEl.innerHTML = products.filter(function (p) { return p.featuredRails.includes("trending"); }).slice(0, 12).map(store.renderCard).join("");
   }
 
-  /* 7. Category Discs (12) */
+  /* Category Cards (12 real drug packshots, no discs/circles/icons) */
   var catEl = document.getElementById("category-grid");
   if (catEl) {
     catEl.innerHTML = cats.map(function (c) {
       return (
-        '<a class="cat-disc" href="shop.html?category=' + encodeURIComponent(c.id) + '">' +
-        '<span class="cat-disc__circle" style="background:' + c.tint + ';color:' + c.accent + ';">' + svg.categoryIcon(c) + '</span>' +
-        '<span class="cat-disc__name">' + c.name + '</span></a>'
+        '<a class="cat-card" href="shop.html?category=' + encodeURIComponent(c.id) + '">' +
+        '<div class="cat-card__media"><img src="' + c.image + '" alt="' + c.alt + '" width="400" height="300" loading="lazy" decoding="async"></div>' +
+        '<span class="cat-card__name">' + c.name + '</span>' +
+        '</a>'
       );
     }).join("");
   }
 
-  /* 8. Health-Need Chips (8) */
+  /* Health-Need Chips (8) */
   var needEl = document.getElementById("health-need-chips");
   if (needEl) {
     needEl.innerHTML = needs.map(function (n) {
@@ -95,28 +92,29 @@
     }).join("");
   }
 
-  /* 9. Care Services Grid (6) */
+  /* Care Services (6 photo-top cards) */
   var svcEl = document.getElementById("care-services-grid");
   if (svcEl) {
     svcEl.innerHTML = site.careServices.map(function (s) {
       return (
-        '<article class="svc-card' + (s.featured ? ' svc-card--featured' : '') + '">' +
-        '<div>' + svg.icon(s.icon, 26) + '</div>' +
+        '<article class="svc-card svc-card--photo">' +
+        '<div class="svc-card__media"><img src="' + s.image + '" alt="' + s.title + '" width="600" height="375" loading="lazy"></div>' +
+        '<div class="svc-card__body">' +
         '<h3>' + s.title + '</h3>' +
-        '<p class="' + (s.featured ? '' : 'muted') + '">' + s.desc + '</p>' +
-        '<a href="' + s.href + '" style="margin-top:auto;font-weight:700;text-decoration:none;">' + s.cta + '</a>' +
-        '</article>'
+        '<p class="small muted">' + s.desc + '</p>' +
+        '<a class="svc-card__link" href="' + s.href + '">' + s.cta + '</a>' +
+        '</div></article>'
       );
     }).join("");
   }
 
-  /* 10. Hot Deals Grid (6) */
+  /* Hot Deals Grid (6) */
   var dealEl = document.getElementById("hot-deals-grid");
   if (dealEl) {
     dealEl.innerHTML = products.filter(function (p) { return p.featuredRails.includes("deal"); }).slice(0, 6).map(store.renderCard).join("");
   }
 
-  /* 12. New Arrivals Rail (12) */
+  /* New Arrivals Rail (12) */
   var newEl = document.getElementById("new-arrivals-rail");
   if (newEl) {
     newEl.innerHTML = products.filter(function (p) { return p.featuredRails.includes("new"); }).slice(0, 12).map(store.renderCard).join("");
@@ -131,27 +129,23 @@
     });
   });
 
-  /* 13. Why Us (4) */
+  /* Why Cherilyn (4 clean numeral cards, no icons) */
   var whyEl = document.getElementById("why-grid");
   if (whyEl) {
     whyEl.innerHTML = site.whyUs.map(function (w) {
-      return '<article class="why-card"><div style="color:var(--blue);margin-bottom:10px;">' + svg.icon(w.icon, 24) + '</div><h3>' + w.title + '</h3><p class="small muted" style="margin-top:6px;">' + w.desc + '</p></article>';
+      return '<article class="why-card"><span class="why-num tabular">' + w.num + '</span><h3>' + w.title + '</h3><p class="small muted" style="margin-top:6px;">' + w.desc + '</p></article>';
     }).join("");
   }
 
-  /* 15. Reviews (6 DEMO) */
-  var revEl = document.getElementById("reviews-grid");
-  if (revEl) {
-    revEl.innerHTML = site.reviewsDemo.map(function (r) {
-      return (
-        '<article class="rev-card"><div class="rev-head"><span class="rev-avatar">' + r.initials + '</span>' +
-        '<div><strong style="font-size:0.9rem;">' + r.name + '</strong><div class="small muted">' + r.area + '</div></div></div>' +
-        '<p class="small muted">' + r.text + '</p></article>'
-      );
+  /* Care you can talk to (verified facts, replaces fake reviews) */
+  var trustEl = document.getElementById("trust-points");
+  if (trustEl) {
+    trustEl.innerHTML = site.trustPoints.map(function (t) {
+      return '<div class="trust-row"><h3>' + t.title + '</h3><p class="small muted">' + t.desc + '</p></div>';
     }).join("");
   }
 
-  /* 16. Blog (3) */
+  /* Blog (3) */
   var blogEl = document.getElementById("blog-grid");
   if (blogEl) {
     blogEl.innerHTML = site.blog.map(function (b) {
@@ -164,7 +158,7 @@
     }).join("");
   }
 
-  /* 18. FAQ (5, first open) */
+  /* FAQ (5, first open) */
   var faqEl = document.getElementById("home-faq");
   if (faqEl) {
     faqEl.innerHTML = site.faqs.map(function (f, i) {
@@ -189,7 +183,7 @@
     });
   }
 
-  /* 19. Newsletter */
+  /* Newsletter */
   var nForm = document.getElementById("newsletter-form");
   var nStatus = document.getElementById("newsletter-status");
   if (nForm && nStatus) {
@@ -202,24 +196,23 @@
         return;
       }
       nStatus.style.color = "var(--green-dark)";
-      nStatus.textContent = "Thanks! Preview mode only, nothing was sent.";
+      nStatus.textContent = "Thanks for subscribing.";
       nForm.reset();
     });
   }
 
-  /* GSAP subtle entrance & section choreography */
+  /* GSAP subtle reveals */
   if (!reduceMotion && typeof window.gsap !== "undefined" && typeof window.ScrollTrigger !== "undefined") {
     var gsap = window.gsap;
     gsap.registerPlugin(window.ScrollTrigger);
     gsap.from(".hero-copy > *", { y: 20, opacity: 0, duration: 0.65, stagger: 0.08, ease: "power3.out", clearProps: "transform,opacity" });
-    gsap.from(".hero-media", { scale: 0.96, opacity: 0, duration: 0.75, delay: 0.15, ease: "power3.out", clearProps: "transform,opacity" });
+    gsap.from(".hero-media", { scale: 0.97, opacity: 0, duration: 0.75, delay: 0.12, ease: "power3.out", clearProps: "transform,opacity" });
 
     [
-      { sel: "#category-grid .cat-disc", trig: "#category-grid", stag: 0.04 },
+      { sel: "#category-grid .cat-card", trig: "#category-grid", stag: 0.04 },
       { sel: "#care-services-grid .svc-card", trig: "#care-services-grid", stag: 0.07 },
       { sel: "#hot-deals-grid .p-card", trig: "#hot-deals-grid", stag: 0.06 },
       { sel: "#why-grid .why-card", trig: "#why-grid", stag: 0.07 },
-      { sel: "#reviews-grid .rev-card", trig: "#reviews-grid", stag: 0.07 },
       { sel: "#blog-grid .blog-card", trig: "#blog-grid", stag: 0.08 }
     ].forEach(function (g) {
       var els = gsap.utils.toArray(g.sel);

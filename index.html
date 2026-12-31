@@ -18,7 +18,7 @@
   <div id="chr-header-slot"></div>
 
   <main id="main">
-    <!-- 3. Hero -->
+    <!-- Hero -->
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
@@ -37,19 +37,19 @@
           </div>
         </div>
         <div class="hero-media">
-          <img src="assets/images/hero-pharmacist-001.jpg" alt="Nigerian pharmacist handing a neat paper bag at Cherilyn Pharmacy counter" width="1200" height="900" fetchpriority="high">
+          <img src="assets/images/hero/hero-pharmacist.jpg" alt="Pharmacist assisting a customer at Cherilyn Pharmacy counter" width="1600" height="1200" fetchpriority="high">
           <span class="hero-chip hero-chip--tl">Woji, Port Harcourt</span>
-          <span class="hero-chip hero-chip--br">Preview demo platform</span>
+          <span class="hero-chip hero-chip--br">Pharmacist-led care</span>
         </div>
       </div>
     </section>
 
-    <!-- 4. Service Chips (7) -->
+    <!-- Service Chips (7) -->
     <section class="section" style="padding-top:20px;padding-bottom:28px;" aria-label="Quick pharmacy services">
       <div class="container"><div class="chips-row" id="service-chips"></div></div>
     </section>
 
-    <!-- 5. Promo Carousel (6 slides) -->
+    <!-- Promo Carousel (6 full-bleed photo slides) -->
     <section class="section" style="padding-top:12px;" aria-label="Promotions carousel">
       <div class="container">
         <div class="promo-wrap">
@@ -61,11 +61,11 @@
       </div>
     </section>
 
-    <!-- 6. Trending Now (12 rail) -->
+    <!-- Trending Now (12 rail) -->
     <section class="section section--alt" aria-labelledby="trending-h">
       <div class="container">
         <div class="section-head">
-          <div><h2 id="trending-h">Trending now</h2><p class="section-head__sub">Popular demo health essentials. Final prices confirmed by Cherilyn Pharmacy.</p></div>
+          <div><h2 id="trending-h">Trending now</h2><p class="section-head__sub">Popular health essentials, checked by our pharmacist.</p></div>
           <a class="section-head__link" href="shop.html?sort=popular">View all products</a>
         </div>
         <div class="rail-wrap">
@@ -76,7 +76,7 @@
       </div>
     </section>
 
-    <!-- 7. Shop by Category (12 discs) -->
+    <!-- Shop by Category (12 real drug packshots) -->
     <section class="section" aria-labelledby="cat-h">
       <div class="container">
         <div class="section-head">
@@ -87,17 +87,17 @@
       </div>
     </section>
 
-    <!-- 8. Shop by Health Need (8 chips) -->
+    <!-- Shop by Health Need (8 chips) -->
     <section class="section section--alt" aria-labelledby="need-h">
       <div class="container">
         <div class="section-head">
-          <div><h2 id="need-h">Shop by health need</h2><p class="section-head__sub">Filter the demo catalogue by the concern you want to check.</p></div>
+          <div><h2 id="need-h">Shop by health need</h2><p class="section-head__sub">Filter by the concern you want to check.</p></div>
         </div>
         <div class="need-chips" id="health-need-chips"></div>
       </div>
     </section>
 
-    <!-- 9. Care Services (6 cards) -->
+    <!-- Care Services (6 photo cards) -->
     <section class="section" aria-labelledby="care-h">
       <div class="container">
         <div class="section-head">
@@ -108,12 +108,12 @@
       </div>
     </section>
 
-    <!-- 10. Hot Deals (6 cards) -->
+    <!-- Hot Deals (6 cards) -->
     <section class="section" style="padding-top:12px;" aria-labelledby="deals-h">
       <div class="container">
         <div class="deals-band">
           <div class="section-head">
-            <div><h2 id="deals-h">Hot deals</h2><p class="section-head__sub">Demo discounted items with validated percentage badges. Use code CHERILYN10 in cart preview.</p></div>
+            <div><h2 id="deals-h">Hot deals</h2><p class="section-head__sub">Discounted essentials while stock lasts. Use code CHERILYN10 at cart.</p></div>
             <a class="btn btn--ghost-light btn--sm" href="shop.html?deals=1">See all deals</a>
           </div>
           <div class="deals-grid" id="hot-deals-grid"></div>
@@ -121,25 +121,35 @@
       </div>
     </section>
 
-    <!-- 11. Promo Banners Pair (2) -->
+    <!-- Wide Full-Bleed Promo Banners Pair (2) -->
     <section class="section section--alt" aria-label="Featured pharmacy actions">
       <div class="container banner-pair">
-        <div class="promo-banner" style="background:linear-gradient(135deg,#0b2a4a,#1280c7);color:#fff;border-color:transparent;">
-          <div><h3 style="color:#fff;font-size:1.5rem;">Upload your prescription in seconds</h3><p style="color:#e2effb;margin-top:8px;">Preview our step-by-step upload flow. Rx medicines always require pharmacist review before payment.</p></div>
-          <div><a class="btn btn--orange" href="prescription.html">Upload prescription</a></div>
+        <div class="promo-banner--img">
+          <img class="promo-banner__bg" src="assets/images/banners/banner-prescription-upload.jpg" alt="Upload your prescription" width="1400" height="788" loading="lazy">
+          <div class="promo-banner__scrim" aria-hidden="true"></div>
+          <div class="promo-banner__content">
+            <h3>Upload your prescription in seconds</h3>
+            <p>Rx medicines always receive pharmacist review before payment.</p>
+            <a class="btn btn--orange btn--sm" style="margin-top:14px;" href="prescription.html">Upload prescription</a>
+          </div>
         </div>
-        <div class="promo-banner" style="background:var(--white);">
-          <div><h3 style="font-size:1.5rem;">Ordering for family in Woji?</h3><p class="muted" style="margin-top:8px;">Confirm availability, price and delivery area with our team before anything moves. Concept preview pending client confirmation.</p></div>
-          <div><a class="btn btn--primary" href="services.html#delivery">Ask about delivery</a></div>
+        <div class="promo-banner--img">
+          <img class="promo-banner__bg" src="assets/images/banners/banner-send-home.jpg" alt="Order medicines for family in Woji" width="1400" height="788" loading="lazy">
+          <div class="promo-banner__scrim" aria-hidden="true"></div>
+          <div class="promo-banner__content">
+            <h3>Ordering for family in Woji?</h3>
+            <p>Confirm availability, price and delivery area with our team before anything moves.</p>
+            <a class="btn btn--primary btn--sm" style="margin-top:14px;" href="services.html#delivery">Ask about delivery</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <!-- 12. New Arrivals (12 rail) -->
+    <!-- New Arrivals (12 rail) -->
     <section class="section" aria-labelledby="new-h">
       <div class="container">
         <div class="section-head">
-          <div><h2 id="new-h">New arrivals</h2><p class="section-head__sub">Recently added demo products across wellness, skin and family care.</p></div>
+          <div><h2 id="new-h">New arrivals</h2><p class="section-head__sub">Recently added wellness, skin and family care.</p></div>
           <a class="section-head__link" href="shop.html?sort=newest">Shop new arrivals</a>
         </div>
         <div class="rail-wrap">
@@ -150,7 +160,7 @@
       </div>
     </section>
 
-    <!-- 13. Why Cherilyn (4) -->
+    <!-- Why Cherilyn (4 numeral cards) -->
     <section class="section section--alt" aria-labelledby="why-h">
       <div class="container">
         <div class="section-head"><div><h2 id="why-h">Why Cherilyn Pharmacy</h2><p class="section-head__sub">Practical standards designed around Woji families.</p></div></div>
@@ -158,34 +168,19 @@
       </div>
     </section>
 
-    <!-- 14. Business & Partner Placeholders (2 + 5) -->
-    <section class="section" aria-labelledby="biz-h">
+    <!-- Care You Can Talk To (replaces fake reviews) -->
+    <section class="section" aria-labelledby="care-talk-h">
       <div class="container">
-        <div class="section-head"><div><h2 id="biz-h">Business and partner enquiries</h2><p class="section-head__sub">Placeholder slots for confirmed partner organisations after preview approval.</p></div></div>
-        <div class="banner-pair">
-          <div class="card-box"><h3>Corporate &amp; Office Enquiries</h3><p class="small muted" style="margin-top:8px;">Ask about workplace health enquiries and staff wellness support (to confirm with Cherilyn).</p><a class="btn btn--outline btn--sm" style="margin-top:14px;" href="contact.html">Contact team</a></div>
-          <div class="card-box"><h3>Supplier &amp; Partner Slot</h3><p class="small muted" style="margin-top:8px;">Reserved space for approved pharmaceutical and healthcare partners. No unconfirmed claims shown.</p><a class="btn btn--outline btn--sm" style="margin-top:14px;" href="about.html">About Cherilyn</a></div>
-        </div>
-        <div class="partner-row" aria-label="Partner logo placeholders">
-          <div class="partner-box">Partner logo (DEMO)</div>
-          <div class="partner-box">Partner logo (DEMO)</div>
-          <div class="partner-box">Partner logo (DEMO)</div>
-          <div class="partner-box">Partner logo (DEMO)</div>
-          <div class="partner-box">Partner logo (DEMO)</div>
+        <div class="section-head"><div><h2 id="care-talk-h">Care you can talk to</h2><p class="section-head__sub">Personal pharmacist support at 31 Circular Road, off Alcon Road, Woji.</p></div></div>
+        <div class="trust-split">
+          <img src="assets/images/store/store-interior.jpg" alt="Bright modern pharmacy interior shelves" width="800" height="600" loading="lazy">
+          <div class="trust-list" id="trust-points"></div>
         </div>
       </div>
     </section>
 
-    <!-- 15. Reviews (6 DEMO) -->
-    <section class="section section--alt" aria-labelledby="rev-h">
-      <div class="container">
-        <div class="section-head"><div><h2 id="rev-h">What customers say</h2><p class="section-head__sub">DEMO placeholder cards only. Real verified reviews will replace these before launch.</p></div></div>
-        <div class="reviews-grid" id="reviews-grid"></div>
-      </div>
-    </section>
-
-    <!-- 16. Blog (3) -->
-    <section class="section" aria-labelledby="blog-h">
+    <!-- Blog (3) -->
+    <section class="section section--alt" aria-labelledby="blog-h">
       <div class="container">
         <div class="section-head">
           <div><h2 id="blog-h">Health tips</h2><p class="section-head__sub">Plain family health articles. General education only, not personal medical advice.</p></div>
@@ -195,8 +190,8 @@
       </div>
     </section>
 
-    <!-- 17. Adverse-Reaction Safety Band -->
-    <section class="section" style="padding-top:0;" aria-label="Medicine safety reporting">
+    <!-- Adverse-Reaction Safety Band -->
+    <section class="section" aria-label="Medicine safety reporting">
       <div class="container">
         <div class="safety-band">
           <p>Had a bad reaction to a medicine? Tell us. We will guide you on the next safe step and report it through the proper channel.</p>
@@ -205,7 +200,7 @@
       </div>
     </section>
 
-    <!-- 18. FAQ (5) -->
+    <!-- FAQ (5) -->
     <section class="section section--alt" aria-labelledby="faq-h">
       <div class="container">
         <div class="section-head"><div><h2 id="faq-h">Common questions</h2></div></div>
@@ -213,11 +208,11 @@
       </div>
     </section>
 
-    <!-- 19. Newsletter -->
+    <!-- Newsletter -->
     <section class="section" aria-label="Health tips newsletter">
       <div class="container">
         <div class="newsletter-box">
-          <div><h2>Health tips, once in a while. No spam.</h2><p class="small muted" style="margin-top:6px;">Preview-safe signup form. Nothing is transmitted externally.</p></div>
+          <div><h2>Health tips, once in a while. No spam.</h2><p class="small muted" style="margin-top:6px;">Practical reminders for families in Woji.</p></div>
           <form class="newsletter-form" id="newsletter-form" novalidate>
             <label class="sr-only" for="newsletter-email">Email address</label>
             <input id="newsletter-email" type="email" placeholder="you@example.com" required>

@@ -1,10 +1,10 @@
-/* Cherilyn Pharmacy v4: Preview-safe Cart, Wishlist, Promo & Hard Rx Gate */
+/* Cherilyn Pharmacy: Cart, Wishlist, Promo & Hard Rx Gate */
 window.CHR_STORE = (function () {
   "use strict";
 
-  var CART_KEY = "chr_v4_cart";
-  var WISH_KEY = "chr_v4_wish";
-  var PROMO_KEY = "chr_v4_promo";
+  var CART_KEY = "chr_v5_cart";
+  var WISH_KEY = "chr_v5_wish";
+  var PROMO_KEY = "chr_v5_promo";
 
   function readJson(key, fallback) {
     try {
@@ -54,7 +54,7 @@ window.CHR_STORE = (function () {
       return false;
     }
     if (p.stockStatus === "out") {
-      toast("Currently out of stock (demo).");
+      toast("Currently out of stock.");
       return false;
     }
     var cart = getCart();
@@ -103,9 +103,9 @@ window.CHR_STORE = (function () {
     if (clean === "CHERILYN10") {
       writeJson(PROMO_KEY, clean);
       emit();
-      return { ok: true, msg: "Demo code CHERILYN10 applied (-10%)." };
+      return { ok: true, msg: "Code CHERILYN10 applied (-10%)." };
     }
-    return { ok: false, msg: "Try demo code CHERILYN10." };
+    return { ok: false, msg: "Try code CHERILYN10." };
   }
 
   function clearPromo() {
@@ -147,7 +147,9 @@ window.CHR_STORE = (function () {
     return (
       '<article class="p-card">' +
       '<a class="p-card__media" href="product.html?slug=' + encodeURIComponent(p.slug) + '">' +
-      badgeHtml + window.CHR_SVG.packshot(p) + '</a>' +
+      badgeHtml +
+      '<img src="' + p.image + '" alt="' + p.imageAlt.replace(/"/g, "") + '" loading="lazy" decoding="async" width="400" height="300">' +
+      '</a>' +
       '<button class="p-wish" type="button" data-wish="' + p.id + '" aria-pressed="' + wish + '" aria-label="Save ' + p.name.replace(/"/g, "") + ' to wishlist">' + window.CHR_SVG.icon("heart", 16) + '</button>' +
       '<span class="p-card__cat">' + catLabel + '</span>' +
       '<a class="p-card__title" href="product.html?slug=' + encodeURIComponent(p.slug) + '">' + p.name + '</a>' +

@@ -41,7 +41,7 @@
 
       '<form class="header-search" action="shop.html" method="get" role="search">' +
       '<label class="sr-only" for="desktop-search">Search medicines and essentials</label>' +
-      '<input id="desktop-search" name="q" type="search" autocomplete="off" placeholder="' + site.searchPlaceholders[0] + '">' +
+      '<input id="desktop-search" name="q" type="search" autocomplete="off" placeholder="' + site.searchHints[0] + '">' +
       '<button type="submit" aria-label="Search">' + svg.icon("search", 18) + '</button>' +
       '<div class="search-suggest" id="search-suggest" hidden></div>' +
       '</form>' +
@@ -55,7 +55,7 @@
 
       '<form class="mobile-search" action="shop.html" method="get" role="search">' +
       '<label class="sr-only" for="mobile-search-input">Search medicines</label>' +
-      '<input id="mobile-search-input" name="q" type="search" placeholder="' + site.searchPlaceholders[0] + '">' +
+      '<input id="mobile-search-input" name="q" type="search" placeholder="' + site.searchHints[0] + '">' +
       '</form>' +
       '</div>' +
 
@@ -67,9 +67,9 @@
       '<a href="shop.html">All Products</a><a href="shop.html?category=medicines">Medicines</a><a href="shop.html?category=pain-relief">Pain Relief</a>' +
       '<a href="shop.html?category=cold-flu-allergy">Cold, Flu &amp; Allergy</a><a href="shop.html?category=digestive">Digestive Health</a><a href="prescription.html">Upload Prescription</a></div></li>' +
       '<li class="nav-item"><button class="nav-link" type="button" aria-haspopup="true">Clinic &amp; Care ' + svg.icon("chevronDown", 14) + '</button><div class="nav-dropdown">' +
-      '<a href="consultation.html">Talk to a Pharmacist</a><a href="services.html#bp">Blood Pressure Check</a><a href="services.html#refill">Refill Medicines</a><a href="services.html#vaccination">Vaccination</a></div></li>' +
+      '<a href="consultation.html">Talk to a Pharmacist</a><a href="services.html#bp">Blood Pressure Check</a><a href="services.html#refill">Refill Medicines</a><a href="services.html#vaccination">Ask About Vaccination</a></div></li>' +
       '<li class="nav-item"><button class="nav-link" type="button" aria-haspopup="true">Lab &amp; Info ' + svg.icon("chevronDown", 14) + '</button><div class="nav-dropdown">' +
-      '<a href="services.html#lab">Lab Tests (To confirm)</a><a href="services.html#safety">Report Side Effect</a></div></li>' +
+      '<a href="services.html#lab">Ask About Lab Tests</a><a href="services.html#safety">Report Side Effect</a></div></li>' +
       '<li class="nav-item"><a class="nav-link" href="shop.html?category=vitamins">Vitamins</a></li>' +
       '<li class="nav-item"><a class="nav-link" href="shop.html?category=baby-mother">Baby &amp; Mother</a></li>' +
       '<li class="nav-item"><a class="nav-link" href="shop.html?deals=1">Hot Deals</a></li>' +
@@ -90,7 +90,7 @@
       '<a class="mobile-menu__link" href="index.html">Home</a>' +
       '<button class="mobile-menu__link" type="button" id="mob-cat-toggle" aria-expanded="false">All Categories ' + svg.icon("chevronDown", 16) + '</button>' +
       '<div class="mobile-cat-tree" id="mob-cat-tree" hidden>' + catLinks + '</div>' +
-      '<a class="mobile-menu__link" href="shop.html">Shop All (48 Demo)</a>' +
+      '<a class="mobile-menu__link" href="shop.html">Shop All Products</a>' +
       '<a class="mobile-menu__link" href="prescription.html">Upload Prescription</a>' +
       '<a class="mobile-menu__link" href="consultation.html">Talk to a Pharmacist</a>' +
       '<a class="mobile-menu__link" href="services.html">Services</a>' +
@@ -118,7 +118,6 @@
       '<strong style="color:#fff;font-size:1.05rem;">Cherilyn Pharmacy</strong>' +
       '</div>' +
       '<p class="small" style="color:#d6e8f8;">' + site.footerBlurb + '</p>' +
-      '<p class="small" style="margin-top:10px;color:#ffd9be;">' + site.demoNote + '</p>' +
       '</div>' +
       '<div><h3>Shop</h3><ul class="footer-list">' +
       '<li><a href="shop.html">All Products</a></li>' +
@@ -144,18 +143,15 @@
       '<li class="small">31 Circular Road, off Alcon Road, Woji, Port Harcourt</li>' +
       '<li><a href="mailto:' + site.email + '">' + site.email + '</a></li>' +
       '<li><a href="' + site.instagramUrl + '" target="_blank" rel="noopener noreferrer">Instagram: ' + site.instagramHandle + '</a></li>' +
-      '<li class="small" style="color:#b8d1ea;">Phone / WhatsApp: To confirm</li>' +
-      '<li class="small" style="color:#b8d1ea;">Hours: To confirm</li>' +
       '</ul></div>' +
       '</div>' +
       '<div class="footer-bottom">' +
-      '<span>Cherilyn Pharmacy. Private preview, noindex. Not for live orders.</span>' +
+      '<span>Cherilyn Pharmacy. The Pinnacle of Healthcare.</span>' +
       '<span>Emergency? Visit the nearest hospital immediately.</span>' +
       '</div>' +
       '</div>' +
       '</footer>' +
 
-      /* Cart Drawer */
       '<div class="drawer-backdrop" id="drawer-backdrop" hidden></div>' +
       '<aside class="cart-drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-label="Shopping cart" hidden>' +
       '<div class="cart-drawer__head"><strong>Your Cart</strong><button class="btn btn--outline btn--sm" type="button" id="cart-close">Close</button></div>' +
@@ -163,16 +159,14 @@
       '<div class="cart-drawer__foot" id="cart-drawer-foot"></div>' +
       '</aside>' +
 
-      /* Floating Rx + Chat + Collapse */
       '<div class="floating-stack" id="floating-stack">' +
       '<a class="float-pill float-pill--orange" href="prescription.html">' + svg.icon("rx", 16) + '<span>Upload Rx</span></a>' +
       '<a class="float-pill" href="consultation.html">' + svg.icon("chat", 16) + '<span>Ask Pharmacist</span></a>' +
       '<button class="float-pill float-pill--toggle" type="button" id="float-toggle" aria-label="Toggle quick actions">' + svg.icon("chevronDown", 16) + '</button>' +
       '</div>' +
 
-      /* Cookie Banner */
       '<div class="cookie-bar" id="cookie-bar" hidden role="region" aria-label="Cookie preferences">' +
-      '<p class="small">This preview uses local browser storage only for your demo cart and preferences.</p>' +
+      '<p class="small">Your cart and preferences are saved on this device.</p>' +
       '<div class="cookie-bar__btns">' +
       '<button class="btn btn--outline btn--sm" type="button" data-cookie="reject">Reject</button>' +
       '<button class="btn btn--primary btn--sm" type="button" data-cookie="accept">Accept</button>' +
@@ -193,8 +187,11 @@
 
     var cart = store.getCart();
     if (!cart.length) {
-      body.innerHTML = '<div style="text-align:center;margin:auto;">' + svg.emptyIllustration("Your cart is empty") +
-        '<p class="small muted" style="margin-top:8px;">Add everyday essentials or upload a prescription.</p>' +
+      body.innerHTML =
+        '<div style="text-align:center;margin:auto;padding:12px;">' +
+        '<img src="assets/images/empty/empty-cart.jpg" alt="Empty shopping cart" width="220" height="160" style="margin:0 auto 12px;border-radius:14px;object-fit:cover;">' +
+        '<strong>Your cart is empty</strong>' +
+        '<p class="small muted" style="margin-top:6px;">Add everyday essentials or upload a prescription.</p>' +
         '<a class="btn btn--primary btn--sm" style="margin-top:12px;" href="shop.html">Browse shop</a></div>';
       foot.innerHTML = "";
       return;
@@ -205,7 +202,7 @@
       if (!p) return "";
       return (
         '<div class="cart-item">' +
-        '<div class="cart-item__img">' + svg.packshot(p) + '</div>' +
+        '<div class="cart-item__img"><img src="' + p.image + '" alt="' + p.imageAlt.replace(/"/g, "") + '" width="64" height="52" style="width:100%;height:100%;object-fit:cover;border-radius:10px;"></div>' +
         '<div><a href="product.html?slug=' + encodeURIComponent(p.slug) + '" style="font-weight:700;font-size:0.88rem;color:var(--navy);text-decoration:none;">' + p.name + '</a>' +
         '<div class="small muted">' + store.formatNGN(p.priceNGN) + '</div>' +
         '<div class="qty-step" style="margin-top:6px;">' +
@@ -219,10 +216,10 @@
     }).join("");
 
     foot.innerHTML =
-      '<div style="display:flex;justify-content:space-between;font-weight:800;"><span>Subtotal (demo)</span><span>' + store.formatNGN(totals.subtotal) + '</span></div>' +
+      '<div style="display:flex;justify-content:space-between;font-weight:800;"><span>Subtotal</span><span>' + store.formatNGN(totals.subtotal) + '</span></div>' +
       '<p class="small muted">Delivery calculated after confirmation.</p>' +
       '<a class="btn btn--primary btn--block" href="cart.html">View full cart</a>' +
-      '<a class="btn btn--orange btn--block" href="checkout.html">Preview checkout</a>';
+      '<a class="btn btn--orange btn--block" href="checkout.html">Checkout</a>';
   }
 
   function mountChrome() {
@@ -231,7 +228,6 @@
     if (topSlot) topSlot.innerHTML = renderAnnouncement() + renderHeader();
     if (footSlot) footSlot.innerHTML = renderFooter();
 
-    /* Sticky header shadow */
     var hdr = document.getElementById("site-header");
     if (hdr) {
       window.addEventListener("scroll", function () {
@@ -239,7 +235,6 @@
       }, { passive: true });
     }
 
-    /* Announcement rotate + pause + dismiss */
     var annBar = document.getElementById("announce-bar");
     var annText = document.getElementById("announce-text");
     var annLink = document.getElementById("announce-link");
@@ -266,7 +261,6 @@
       }
     }
 
-    /* Cycling search placeholder + live suggestions */
     var dSearch = document.getElementById("desktop-search");
     var mSearch = document.getElementById("mobile-search-input");
     var suggest = document.getElementById("search-suggest");
@@ -274,9 +268,9 @@
       var phIdx = 0;
       window.setInterval(function () {
         if (document.activeElement === dSearch) return;
-        phIdx = (phIdx + 1) % site.searchPlaceholders.length;
-        dSearch.placeholder = site.searchPlaceholders[phIdx];
-        if (mSearch) mSearch.placeholder = site.searchPlaceholders[phIdx];
+        phIdx = (phIdx + 1) % site.searchHints.length;
+        dSearch.placeholder = site.searchHints[phIdx];
+        if (mSearch) mSearch.placeholder = site.searchHints[phIdx];
       }, 2500);
     }
     if (dSearch && suggest) {
@@ -287,10 +281,10 @@
           return p.name.toLowerCase().includes(q) || p.category.includes(q) || p.brand.toLowerCase().includes(q);
         }).slice(0, 6);
         if (!hits.length) {
-          suggest.innerHTML = '<div style="padding:12px 14px;font-size:0.88rem;color:var(--muted);">No demo matches found.</div>';
+          suggest.innerHTML = '<div style="padding:12px 14px;font-size:0.88rem;color:var(--muted);">No matches found.</div>';
         } else {
           suggest.innerHTML = hits.map(function (p) {
-            return '<a href="product.html?slug=' + encodeURIComponent(p.slug) + '"><span>' + p.name + '</span><strong>' + store.formatNGN(p.priceNGN) + '</strong></a>';
+            return '<a href="product.html?slug=' + encodeURIComponent(p.slug) + '"><span style="display:flex;align-items:center;gap:8px;"><img src="' + p.image + '" alt="" width="28" height="28" style="border-radius:6px;object-fit:cover;">' + p.name + '</span><strong>' + store.formatNGN(p.priceNGN) + '</strong></a>';
           }).join("");
         }
         suggest.hidden = false;
@@ -300,7 +294,6 @@
       });
     }
 
-    /* Mobile Menu */
     var menuOpen = document.getElementById("menu-open");
     var menuClose = document.getElementById("menu-close");
     var menu = document.getElementById("mobile-menu");
@@ -326,7 +319,6 @@
       }
     }
 
-    /* Cart Drawer */
     var cartOpen = document.getElementById("cart-open");
     var cartClose = document.getElementById("cart-close");
     var drawer = document.getElementById("cart-drawer");
@@ -341,16 +333,12 @@
     if (cartClose) cartClose.addEventListener("click", function () { setDrawer(false); });
     if (backdrop) backdrop.addEventListener("click", function () { setDrawer(false); });
 
-    /* Floating collapse */
     var fStack = document.getElementById("floating-stack");
     var fToggle = document.getElementById("float-toggle");
     if (fStack && fToggle) {
-      fToggle.addEventListener("click", function () {
-        fStack.classList.toggle("is-collapsed");
-      });
+      fToggle.addEventListener("click", function () { fStack.classList.toggle("is-collapsed"); });
     }
 
-    /* Cookie Bar */
     var cookieBar = document.getElementById("cookie-bar");
     if (cookieBar && !window.localStorage.getItem("chr_cookie_choice")) {
       cookieBar.hidden = false;
@@ -362,24 +350,19 @@
       });
     }
 
-    /* Global Delegated Actions (Add to cart, Wish, Qty, Remove) */
     document.addEventListener("click", function (e) {
       var add = e.target.closest("[data-add-cart]");
       if (add) { store.addToCart(add.getAttribute("data-add-cart"), 1); return; }
-
       var wish = e.target.closest("[data-wish]");
       if (wish) {
         var added = store.toggleWish(wish.getAttribute("data-wish"));
         wish.setAttribute("aria-pressed", String(added));
         return;
       }
-
       var inc = e.target.closest("[data-qty-inc]");
       if (inc) { store.updateQty(inc.getAttribute("data-qty-inc"), 1); return; }
-
       var dec = e.target.closest("[data-qty-dec]");
       if (dec) { store.updateQty(dec.getAttribute("data-qty-dec"), -1); return; }
-
       var rem = e.target.closest("[data-remove-cart]");
       if (rem) { store.removeItem(rem.getAttribute("data-remove-cart")); return; }
     });

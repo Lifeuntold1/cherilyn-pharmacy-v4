@@ -103,8 +103,9 @@
 
     countEl.textContent = "Showing " + list.length + " product" + (list.length === 1 ? "" : "s") + " (Page " + state.page + " of " + totalPages + ")";
     if (!slice.length) {
-      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 16px;">' + svg.emptyIllustration("No matching products") +
-        '<p class="muted" style="margin-top:8px;">Try clearing your search or widening your price range.</p></div>';
+      grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:40px 16px;">' +
+        '<img src="assets/images/empty/empty-search.jpg" alt="No matching products" width="220" height="160" style="margin:0 auto 12px;border-radius:14px;object-fit:cover;">' +
+        '<strong>No matching products</strong><p class="muted" style="margin-top:8px;">Try clearing your search or widening your price range.</p></div>';
     } else {
       grid.innerHTML = slice.map(store.renderCard).join("");
     }

@@ -1,4 +1,4 @@
-/* Product Detail Page controller: Rx gate, accordions 3, similar 5, sticky mobile buy bar */
+/* Product Detail Page controller: real packshot, Rx gate, accordions 3, similar 5, sticky mobile buy bar */
 (function () {
   "use strict";
   var store = window.CHR_STORE;
@@ -11,13 +11,13 @@
   if (!p || !root) return;
 
   document.title = p.name + " | Cherilyn Pharmacy Woji";
-  var stockText = p.stockStatus === "out" ? "Out of stock" : (p.stockStatus === "low" ? "Low stock (" + p.stockQtyDemo + " demo)" : "In stock");
+  var stockText = p.stockStatus === "out" ? "Out of stock" : (p.stockStatus === "low" ? "Low stock" : "In stock");
   var qty = 1;
 
   var buyHtml = p.rxRequired
     ? '<div class="rx-panel"><strong>Prescription required</strong><p class="small">This medicine cannot be added directly to cart. Upload your prescription for pharmacist review.</p><a class="btn btn--orange" href="prescription.html">Upload prescription</a></div>'
     : (p.stockStatus === "out"
-        ? '<div class="rx-panel"><strong style="color:var(--red);">Currently out of stock (demo)</strong><a class="btn btn--outline" href="consultation.html">Ask pharmacist for alternatives</a></div>'
+        ? '<div class="rx-panel"><strong style="color:var(--red);">Currently out of stock</strong><a class="btn btn--outline" href="consultation.html">Ask pharmacist for alternatives</a></div>'
         : '<div style="display:flex;flex-wrap:wrap;gap:12px;align-items:center;">' +
           '<div class="qty-step"><button type="button" id="pdp-dec" aria-label="Decrease quantity">-</button><span id="pdp-qty">1</span><button type="button" id="pdp-inc" aria-label="Increase quantity">+</button></div>' +
           '<button class="btn btn--primary" type="button" id="pdp-add">Add to cart</button>' +
@@ -26,11 +26,12 @@
   root.innerHTML =
     '<nav class="breadcrumb"><a href="index.html">Home</a><span>/</span><a href="shop.html?category=' + p.category + '">' + p.category + '</a><span>/</span><span>' + p.name + '</span></nav>' +
     '<div class="pdp-grid">' +
-    '<div class="pdp-gallery">' + (p.discountPct > 0 ? '<span class="p-badge">-' + p.discountPct + '%</span>' : '') + svg.packshot(p) + '</div>' +
+    '<div class="pdp-gallery">' + (p.discountPct > 0 ? '<span class="p-badge">-' + p.discountPct + '%</span>' : '') +
+    '<img src="' + p.image + '" alt="' + p.imageAlt.replace(/"/g, "") + '" width="800" height="600" style="width:100%;height:100%;object-fit:cover;border-radius:22px;"></div>' +
     '<div style="display:grid;gap:14px;">' +
     '<span class="p-stock ' + (p.stockStatus === "out" ? 'p-stock--out' : p.stockStatus === "low" ? 'p-stock--low' : '') + '">' + stockText + '</span>' +
     '<h1>' + p.name + '</h1>' +
-    '<p class="small muted">' + p.brand + ' (DEMO) &middot; ' + p.packSize + ' &middot; SKU: ' + p.sku + '</p>' +
+    '<p class="small muted">' + p.brand + ' &middot; ' + p.packSize + ' &middot; SKU: ' + p.sku + '</p>' +
     '<div style="display:flex;align-items:baseline;gap:12px;"><span style="font-size:1.75rem;font-weight:800;color:var(--navy);">' + store.formatNGN(p.priceNGN) + '</span>' +
     (p.discountPct > 0 ? '<span style="font-size:1.1rem;color:var(--muted);text-decoration:line-through;">' + store.formatNGN(p.oldPriceNGN) + '</span>' : '') + '</div>' +
     '<p class="muted">' + p.shortDesc + '</p>' +
@@ -59,16 +60,14 @@
   }
   if (addBtn) addBtn.addEventListener("click", function () { store.addToCart(p.id, qty); });
 
-  /* Sticky mobile buy bar */
   var sticky = document.getElementById("pdp-sticky");
   if (sticky) {
-    sticky.innerHTML = '<div><div class="small muted">Demo price</div><strong>' + store.formatNGN(p.priceNGN) + '</strong></div>' +
+    sticky.innerHTML = '<div><div class="small muted">Price</div><strong>' + store.formatNGN(p.priceNGN) + '</strong></div>' +
       (p.rxRequired ? '<a class="btn btn--orange btn--sm" href="prescription.html">Upload Rx</a>' : '<button class="btn btn--primary btn--sm" type="button" id="pdp-sticky-add">Add to cart</button>');
     var sAdd = document.getElementById("pdp-sticky-add");
     if (sAdd) sAdd.addEventListener("click", function () { store.addToCart(p.id, qty); });
   }
 
-  /* Similar 5 */
   var sim = products.filter(function (x) { return x.id !== p.id && x.category === p.category; });
   while (sim.length < 5) {
     var extra = products.find(function (x) { return x.id !== p.id && !sim.includes(x); });
